@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="322" viewBox="0 0 1200 322" role="img" aria-labelledby="title desc">
+  <title id="title">BMHCP query selection and fusion</title>
+  <desc id="desc">Schematic example. Rank uncertain sites across views. Simulate both answers at each site, select four queries, then use the replies to reweight views for the next round. Fuse predictions after the second round.</desc>
+  <defs>
+    <path id="base" d="M13 82C4 63 18 48 32 39C48 30 44 14 64 11C84 7 87 29 105 33C127 38 139 53 135 72C132 92 109 102 93 94C78 88 65 86 48 95C33 102 19 95 13 82Z"/>
+    <path id="plus" d="M13 82C4 63 18 48 32 39C48 30 44 14 64 11C84 7 88 17 104 14C124 9 134 23 130 42C129 50 139 54 135 72C132 92 109 102 93 94C78 88 65 86 48 95C33 102 19 95 13 82Z"/>
+    <path id="minus" d="M13 82C4 63 18 48 32 39C48 30 44 14 64 11C85 6 79 38 100 45C118 50 139 53 135 72C132 92 109 102 93 94C78 88 65 86 48 95C33 102 19 95 13 82Z"/>
+    <path id="corrected" d="M13 82C4 63 22 51 37 42C48 35 44 14 64 11C84 7 88 17 104 14C124 9 134 23 130 42C128 50 132 55 130 67C128 80 115 94 99 88C78 80 65 86 48 95C33 102 19 95 13 82Z"/>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 12V0H12" fill="none" stroke="#7890a9" stroke-opacity=".21" stroke-width="1.2"/>
+    </pattern>
+    <g id="view">
+      <rect width="154" height="108" fill="#f5f9fd" stroke="#8ca8c6" stroke-width="1.6"/>
+      <path d="M0 0H154V108H0Z" fill="url(#grid)"/>
+    </g>
+    <g id="point">
+      <circle r="4.3" fill="#245998" stroke="#fff" stroke-width="1.5"/>
+    </g>
+    <g id="site">
+      <circle r="8.5" fill="#fff" stroke="#a55012" stroke-width="2.8"/>
+      <circle r="3.5" fill="#a55012"/>
+    </g>
+    <g id="arrow" fill="#42566c">
+      <path d="M0 0H42" stroke="#42566c" stroke-width="2.5"/>
+      <path d="M40 -6L52 0L40 6Z"/>
+    </g>
+  </defs>
+  <path fill="#fff" d="M0 0H1200V322H0Z"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#162d45">
+    <g font-size="25" font-weight="bold">
+      <text x="142" y="36">Compare views</text>
+      <text x="437" y="36">Probe each site</text>
+      <text x="733" y="36">Ask four questions</text>
+      <text x="1063" y="36">Fuse predictions</text>
+    </g>
+    <g transform="translate(49 62)">
+      <use xlink:href="#view" x="32"/>
+      <use xlink:href="#view" x="16" y="13"/>
+      <use xlink:href="#view" y="26"/>
+      <g transform="translate(4 26)">
+        <use xlink:href="#base" fill="#d4e5f7" stroke="#80abd8" stroke-width="15" stroke-opacity=".45"/>
+        <use xlink:href="#base" fill="#e7f0fa" stroke="#5283b6" stroke-width="2"/>
+        <use xlink:href="#plus" fill="none" stroke="#5283b6" stroke-width="1.9" stroke-dasharray="5 4"/>
+        <use xlink:href="#point" x="11" y="67"/><use xlink:href="#point" x="18" y="51"/>
+        <use xlink:href="#point" x="32" y="43"/><use xlink:href="#point" x="44" y="29"/>
+        <use xlink:href="#point" x="54" y="15"/><use xlink:href="#point" x="70" y="10"/>
+        <use xlink:href="#point" x="91" y="24"/><use xlink:href="#point" x="106" y="23"/>
+        <use xlink:href="#point" x="115" y="34"/><use xlink:href="#point" x="128" y="39"/>
+        <use xlink:href="#point" x="136" y="59"/><use xlink:href="#point" x="132" y="79"/>
+        <use xlink:href="#point" x="114" y="94"/><use xlink:href="#point" x="94" y="92"/>
+        <use xlink:href="#point" x="71" y="87"/><use xlink:href="#point" x="49" y="94"/>
+        <use xlink:href="#point" x="29" y="96"/><use xlink:href="#point" x="17" y="85"/>
+      </g>
+    </g>
+    <use xlink:href="#arrow" x="248" y="132"/>
+    <g transform="translate(313 65) scale(.76)">
+      <use xlink:href="#view"/>
+      <use xlink:href="#plus" fill="#f7d5ac" stroke="#af5c19" stroke-width="3"/>
+      <use xlink:href="#base" fill="none" stroke="#694625" stroke-width="2" stroke-dasharray="6 5"/>
+      <use xlink:href="#site" x="106" y="23"/>
+    </g>
+    <g transform="translate(444 65) scale(.76)">
+      <use xlink:href="#view"/>
+      <use xlink:href="#minus" fill="#f7d5ac" stroke="#af5c19" stroke-width="3"/>
+      <use xlink:href="#base" fill="none" stroke="#694625" stroke-width="2" stroke-dasharray="6 5"/>
+      <use xlink:href="#site" x="106" y="23"/>
+    </g>
+    <g font-size="20">
+      <text x="371" y="182">Foreground</text>
+      <text x="502" y="182">Background</text>
+    </g>
+    <use xlink:href="#arrow" x="575" y="132"/>
+    <g transform="translate(645 62) scale(1.2)">
+      <use xlink:href="#base" fill="#e6eff9" stroke="#547eaa" stroke-width="2"/>
+      <use xlink:href="#plus" fill="none" stroke="#527da5" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <use xlink:href="#site" x="32" y="43"/><use xlink:href="#site" x="106" y="23"/>
+      <use xlink:href="#site" x="49" y="94"/><use xlink:href="#site" x="132" y="79"/>
+    </g>
+    <path d="M838 132H932" stroke="#42566c" stroke-width="2.5"/>
+    <path d="M929 126L941 132L929 138Z" fill="#42566c"/>
+    <text x="888" y="114" font-size="19" font-weight="bold">After round 2</text>
+    <g transform="translate(958 99)">
+      <path fill="#e1ebe9" d="M0 0H56V13H0ZM0 26H56V39H0ZM0 52H56V65H0Z"/>
+      <path fill="#287866" d="M0 0H51V13H0ZM0 26H32V39H0ZM0 52H16V65H0Z"/>
+    </g>
+    <g transform="translate(1025 73) scale(1.07)">
+      <use xlink:href="#corrected" fill="#bde2d8" stroke="#206b5a" stroke-width="2.8"/>
+      <use xlink:href="#base" fill="none" stroke="#536b7d" stroke-width="1.8" stroke-dasharray="5 4"/>
+    </g>
+    <g font-size="22" fill="#344d65">
+      <text x="142" y="233">Rank uncertain sites</text>
+      <text x="437" y="233">Simulate both replies</text>
+      <text x="733" y="233">Select with greedy LogDet</text>
+      <text x="1063" y="233">Weight views by history</text>
+    </g>
+    <path d="M733 250V287H142V261" stroke="#346596" fill="none" stroke-width="2.4"/>
+    <path d="M136 263L142 250L148 263Z" fill="#346596"/>
+    <rect x="233" y="266" width="408" height="40" fill="#fff"/>
+    <text x="437" y="294" font-size="21" fill="#244d79">After round 1, reweight views and repeat</text>
+  </g>
+</svg>
